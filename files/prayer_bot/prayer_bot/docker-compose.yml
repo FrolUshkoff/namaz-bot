@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  prayer_bot:
+    build: .
+    container_name: prayer_bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_IDS=${ADMIN_IDS}
+      - DATABASE_URL=/app/data/prayer_bot.db
+      - TIMEZONE=Europe/Moscow
+    volumes:
+      - prayer_data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  prayer_data:
